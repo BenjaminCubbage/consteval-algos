@@ -27,8 +27,8 @@
  */
 
 template<
-	class T, 
-	size_t N, 
+	class T,
+	size_t N,
 	class KeyEqual = std::equal_to<T>>
 consteval bool has_record(std::array<T, N>& arr, const T& record) {
 	for (const T& t : arr)
@@ -116,7 +116,7 @@ struct AStar {
 
 consteval size_t taxicab_heuristic(size_t x1, size_t y1, size_t x2, size_t y2) {
 	return (
-		(x1 > x2 ? (x1 - x2) : (x2 - x1)) + 
+		(x1 > x2 ? (x1 - x2) : (x2 - x1)) +
 		(y1 > y2 ? (y1 - y2) : (y2 - y1)));
 }
 
@@ -146,7 +146,7 @@ consteval void visit_neighbor(AStar<Width, Height>& astar, const Entry& entry, s
 	};
 
 	if (has_record<Entry, Width * Height>(astar.open_entries, neighbor)) {
-		Entry& existing_neighbor = get_record(astar.open_entries, neighbor); 
+		Entry& existing_neighbor = get_record(astar.open_entries, neighbor);
 	
 		if (neighbor < existing_neighbor)
 			existing_neighbor = neighbor;
@@ -181,7 +181,7 @@ consteval bool process_next_entry(AStar<Width, Height>& astar) {
 template<size_t Width, size_t Height>
 consteval std::array<bool, Width * Height>
 shortest_path(
-	std::pair<size_t, size_t> start, 
+	std::pair<size_t, size_t> start,
 	std::pair<size_t, size_t> end,
 	std::array<bool, Width * Height> walls) {
 	assert(start.first < Width && start.second < Height);
@@ -201,9 +201,9 @@ shortest_path(
 		.parentY = size_t(-1),
 		.g = 0,
 		.h = taxicab_heuristic(
-			start.first, 
-			start.second, 
-			end.first, 
+			start.first,
+			start.second,
+			end.first,
 			end.second)
 	};
 

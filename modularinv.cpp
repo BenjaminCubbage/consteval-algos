@@ -12,6 +12,10 @@ struct BezoutCoeffs {
         int64_t coeff2{};
 };
 
+/*
+ * Get the bezout coefficients and greatest common divisor
+ * of two non-zero positive integers.
+ */
 std::optional<BezoutCoeffs> consteval bezout_coeffs(uint32_t input1, uint32_t input2) {
     if (input1 == 0 || input2 == 0)
         return std::nullopt;
@@ -26,7 +30,7 @@ std::optional<BezoutCoeffs> consteval bezout_coeffs(uint32_t input1, uint32_t in
     }};
     bool cur_step{ 0 };
 
-    for (;;) {
+    while (true) {
         int64_t d = steps[cur_step].gcd / steps[!cur_step].gcd;
         int64_t r = steps[cur_step].gcd % steps[!cur_step].gcd;
 

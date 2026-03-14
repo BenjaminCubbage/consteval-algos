@@ -4,7 +4,7 @@
 constexpr unsigned N{ 17 };
 
 consteval std::pair<unsigned, unsigned> fibonacci_impl(unsigned n) {
-	if (n <= 1) 
+	if (n <= 1)
 		return { n != 0, 1 };
 
 	const auto [m1, m2] = fibonacci_impl(n - 1);
