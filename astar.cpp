@@ -48,7 +48,6 @@ consteval T& get_record(std::array<T, N>& arr, const T& record) {
 	throw std::invalid_argument("No such record");
 }
 
-
 template<
 	class T,
 	size_t N,
